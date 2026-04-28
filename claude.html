@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude — Claude Enterprise ポータル</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #4a2a7a 100%);
+      color: white;
+      padding: 60px 24px 80px;
+      text-align: center;
+    }
+    .page-hero .breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: white; }
+    .page-hero h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+    .page-hero p { opacity: 0.8; max-width: 620px; margin: 0 auto 28px; font-size: 1.05rem; }
+    .page-hero .hero-badge {
+      display: inline-block;
+      background: rgba(217,119,87,0.25);
+      border: 1px solid rgba(217,119,87,0.6);
+      color: #fdba74;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .claude-icon-hero {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #d97757, #c56640);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: white;
+      font-weight: 700;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 32px rgba(217,119,87,0.5);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .feature-card .fc-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.88rem; color: #57606a; line-height: 1.6; }
+
+    .setup-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .setup-steps::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: #d0d7de;
+    }
+    .setup-step {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+    .setup-step:last-child { padding-bottom: 0; }
+    .setup-step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d97757, #c56640);
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .setup-step-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; margin-top: 12px; }
+    .setup-step-body p { font-size: 0.9rem; color: #57606a; }
+    .setup-step-body code {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.85rem;
+      font-family: monospace;
+    }
+
+    .policy-table, .license-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .policy-table th, .policy-table td,
+    .license-table th, .license-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #d0d7de;
+      vertical-align: top;
+    }
+    .license-table th, .license-table td { text-align: center; vertical-align: middle; }
+    .license-table td:first-child { text-align: left; font-weight: 500; }
+    .policy-table th, .license-table th { background: #f6f8fa; font-weight: 600; }
+    .policy-table tr:nth-child(even) td { background: #fafafa; }
+    .license-table .col-business { background: #fef3e8; }
+    .license-table .col-business th { background: #c56640; color: white; }
+    .recommended-badge {
+      display: inline-block;
+      background: #c56640;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+
+    .badge-ok  { display:inline-block; background:#dafbe1; color:#116329; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+    .badge-ng  { display:inline-block; background:#ffebe9; color:#cf222e; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+    .badge-caution { display:inline-block; background:#fff8c5; color:#9a6700; padding:2px 8px; border-radius:12px; font-size:0.75rem; font-weight:600; }
+
+    .info-box, .warn-box, .alert-box {
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+    .info-box { background: #ddf4ff; border: 1px solid #54aeff; color: #0550ae; }
+    .warn-box { background: #fff8c5; border: 1px solid #d4a72c; color: #7d4e00; }
+    .alert-box { background: #ffebe9; border: 1px solid #ff8182; color: #82071e; }
+    .info-box strong, .warn-box strong, .alert-box strong { display: block; margin-bottom: 4px; }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .intro-card {
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 22px 20px;
+    }
+    .intro-card .ic-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .intro-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .intro-card p { font-size: 0.85rem; color: #57606a; line-height: 1.6; }
+    .intro-card a { font-size: 0.85rem; }
+
+    .doc-link-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 20px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .doc-link-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      border-color: #c56640;
+      text-decoration: none;
+    }
+    .doc-link-icon { font-size: 2rem; flex-shrink: 0; }
+    .doc-link-body { flex: 1; }
+    .doc-link-title { font-weight: 600; font-size: 1rem; color: #c56640; margin-bottom: 4px; }
+    .doc-link-desc { font-size: 0.88rem; color: #57606a; line-height: 1.5; }
+    .doc-link-arrow { font-size: 1.2rem; color: #57606a; flex-shrink: 0; }
+
+    @media (max-width: 600px) {
+      .license-table { font-size: 0.78rem; }
+      .license-table th, .license-table td { padding: 8px 6px; }
+      .doc-link-card { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .doc-link-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヒーロー -->
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / Claude</div>
+    <div class="claude-icon-hero">✦</div>
+    <div class="hero-badge">AI Assistant by Anthropic</div>
+    <h1>Claude</h1>
+    <p>Anthropic 社の Claude は、安全性と有用性を両立した AI アシスタント。高度な推論・長文コンテキスト・コーディング能力で業務全般を支援します。</p>
+    <a href="#setup" class="btn-primary">セットアップガイドへ</a>
+  </div>
+
+  <!-- はじめに -->
+  <section class="section alt-bg">
+    <div class="container">
+      <h2>はじめに</h2>
+      <div class="intro-grid">
+
+        <div class="intro-card">
+          <div class="ic-icon">💳</div>
+          <h3>プラン種別</h3>
+          <p>社内で利用できるのは <strong>Claude Team / Enterprise または組織契約 API</strong> のみです。個人プランの業務利用は禁止です。</p>
+          <a href="#license">詳細を見る ↓</a>
+        </div>
+
+        <div class="intro-card">
+          <div class="ic-icon">🔐</div>
+          <h3>データプライバシー</h3>
+          <p>商用プラン・商用 API では、入力データが <strong>学習に使用されません</strong>。ZDR 契約やリージョン選択も可能です。</p>
+          <a href="#privacy">詳細を見る ↓</a>
+        </div>
+
+        <div class="intro-card">
+          <div class="ic-icon">📖</div>
+          <h3>使い方</h3>
+          <p>Claude.ai・Claude Code・API・MCP 連携など、すぐに使える機能の概要を掲載しています。</p>
+          <a href="#howto">詳細を見る ↓</a>
+        </div>
+
+        <div class="intro-card">
+          <div class="ic-icon">⚙️</div>
+          <h3>セットアップ</h3>
+          <p>シート申請から Claude.ai / Claude Code のセットアップ、動作確認まで4ステップで完了します。</p>
+          <a href="#setup">詳細を見る ↓</a>
+        </div>
+
+        <a href="claude-responsible-use.html" class="intro-card" style="text-decoration:none;color:inherit;border-color:#c56640;">
+          <div class="ic-icon">📋</div>
+          <h3>責任ある利用の同意書</h3>
+          <p>Claude を利用開始する前に必要な同意書です。ポリシーを確認し、提出してください。</p>
+          <span style="font-size:0.85rem;color:#c56640;font-weight:600;">同意書を提出する →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- プラン比較 -->
+  <section class="section" id="license">
+    <div class="container">
+      <h2>プラン種別</h2>
+      <p style="color:#57606a;font-size:0.9rem;margin-bottom:20px;">
+        Claude には個人向けプランと組織向けプランがあります。<strong>社内での業務利用・クライアント業務での利用は Team / Enterprise または組織契約 API のみ許可</strong>されています。
+      </p>
+
+      <table class="license-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>Free / Pro / Max<br/><span style="font-weight:400;font-size:0.8rem;">個人向け</span></th>
+            <th class="col-business">Team<span class="recommended-badge">社内利用</span><br/><span style="font-weight:400;font-size:0.8rem;">小規模組織</span></th>
+            <th>Enterprise / 商用API<br/><span style="font-weight:400;font-size:0.8rem;">大規模組織</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude.ai / Desktop / Code</td>
+            <td>✅</td>
+            <td class="col-business">✅</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>学習データへの不使用保証</td>
+            <td>❌(オプトアウト必要)</td>
+            <td class="col-business">✅</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>組織単位のポリシー管理</td>
+            <td>❌</td>
+            <td class="col-business">✅</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>SSO / SCIM</td>
+            <td>❌</td>
+            <td class="col-business">△ SSO のみ</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>監査ログ</td>
+            <td>❌</td>
+            <td class="col-business">△</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>Zero Data Retention</td>
+            <td>❌</td>
+            <td class="col-business">❌</td>
+            <td>✅（要契約）</td>
+          </tr>
+          <tr>
+            <td>データ処理リージョン選択</td>
+            <td>❌</td>
+            <td class="col-business">❌</td>
+            <td>△（AWS Bedrock / GCP Vertex 経由）</td>
+          </tr>
+          <tr>
+            <td><strong>クライアント業務での利用</strong></td>
+            <td><span class="badge-ng">禁止</span></td>
+            <td class="col-business"><span class="badge-ok">許可</span></td>
+            <td><span class="badge-ok">許可</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert-box">
+        <strong>🚫 個人プラン（Free / Pro / Max）は業務利用できません</strong>
+        個人プランは組織管理機能・監査ログ・データ取扱いの契約保証が不十分で、クライアント業務への適用が認められていません。
+        業務・クライアント案件には必ず <strong>Team / Enterprise / 組織契約 API</strong> を使用してください。シート申請は <a href="support-email.html" style="color:#82071e;font-weight:600;">管理者へ問い合わせ</a> ください。
+      </div>
+    </div>
+  </section>
+
+  <!-- データプライバシー -->
+  <section class="section alt-bg" id="privacy">
+    <div class="container">
+      <h2>データプライバシー</h2>
+      <p style="color:#57606a;font-size:0.9rem;margin-bottom:24px;">
+        社内データがどのように扱われるか、詳細はドキュメントを確認してください。
+      </p>
+      <a href="claude-data-privacy.md" class="doc-link-card">
+        <div class="doc-link-icon">📄</div>
+        <div class="doc-link-body">
+          <div class="doc-link-title">Claude データプライバシーポリシー</div>
+          <div class="doc-link-desc">学習への不使用保証・データ保持期間・処理場所・ZDR 契約・入力禁止情報・管理者によるポリシー制御について詳しく説明しています。</div>
+        </div>
+        <div class="doc-link-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Claude とは / 使い方 -->
+  <section class="section about" id="howto">
+    <div class="container">
+      <h2>Claude でできること</h2>
+      <p style="text-align:center;color:#57606a;max-width:720px;margin:0 auto 40px;font-size:1.05rem;">
+        Claude は Anthropic の大規模言語モデル。対話型 UI・コーディング CLI・API・エージェント構築など多様な形態で業務を支援します。
+      </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="fc-icon">💬</div>
+          <h3>Claude.ai（対話）</h3>
+          <p>ブラウザ・デスクトップアプリから自然言語で質問・作業依頼。Projects 機能で関連資料をまとめて参照可能。</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">⌨️</div>
+          <h3>Claude Code</h3>
+          <p>ターミナル／VS Code 拡張で動作するコーディング AI エージェント。リポジトリ理解・計画・実装・レビューまで一貫支援。</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🔌</div>
+          <h3>Claude API</h3>
+          <p>アプリケーションに組み込む開発者向け API。Tool Use・プロンプトキャッシング・Batch API・Extended Thinking に対応。</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🧩</div>
+          <h3>MCP 連携</h3>
+          <p>Model Context Protocol で外部ツール・データソースと連携。承認済みサーバー経由で社内システムを扱えます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">📁</div>
+          <h3>Files / Artifacts</h3>
+          <p>PDF・画像・Excel をアップロードして質問。Artifacts で HTML・コード等をプレビュー付きで生成。</p>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🤖</div>
+          <h3>Agent SDK</h3>
+          <p>Claude Agent SDK で自社用エージェントを構築。業務特化の自動化が可能（管理者承認制）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- セットアップ -->
+  <section class="section" id="setup">
+    <div class="container">
+      <h2>セットアップ手順</h2>
+      <div class="setup-steps">
+
+        <div class="setup-step">
+          <div class="setup-step-num">1</div>
+          <div class="setup-step-body">
+            <h3>シート／API Key の申請</h3>
+            <p>管理者が Anthropic Console からシートまたは API Key を割り当てます。<a href="support-email.html">サポートメール</a> に申請してください。</p>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-num">2</div>
+          <div class="setup-step-body">
+            <h3>Responsible Use 同意書の提出</h3>
+            <p><a href="claude-responsible-use.html">同意書フォーム</a> に記入・提出。内容の確認後、管理者がシートを有効化します。</p>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-num">3</div>
+          <div class="setup-step-body">
+            <h3>Claude.ai / Claude Code のセットアップ</h3>
+            <p>Claude.ai は <code>https://claude.ai</code> から社内 SSO でログイン。Claude Code は <code>npm install -g @anthropic-ai/claude-code</code> でインストールし <code>claude login</code> で認証。</p>
+          </div>
+        </div>
+
+        <div class="setup-step">
+          <div class="setup-step-num">4</div>
+          <div class="setup-step-body">
+            <h3>動作確認</h3>
+            <p>Claude.ai で簡単な質問を送信、または Claude Code でテストリポジトリに対して <code>claude</code> を実行。ワークスペース名が会社のものであることを必ず確認してください。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 利用ポリシー -->
+  <section class="section alt-bg">
+    <div class="container">
+      <h2>利用ポリシー</h2>
+      <p style="color:#57606a;font-size:0.9rem;margin-bottom:20px;">Claude を安全に活用するために、以下のポリシーを遵守してください。</p>
+      <table class="policy-table">
+        <thead>
+          <tr><th>カテゴリ</th><th>内容</th><th>可否</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>業務での利用</td>
+            <td>社内・クライアント業務での Claude.ai／Code／API 利用（Team / Enterprise / 商用 API 使用時）</td>
+            <td><span class="badge-ok">可</span></td>
+          </tr>
+          <tr>
+            <td><strong>個人プランでの業務利用</strong></td>
+            <td>Claude Free / Pro / Max を業務・クライアント納品物に使用すること</td>
+            <td><span class="badge-ng">禁止</span></td>
+          </tr>
+          <tr>
+            <td>生成物の採用</td>
+            <td>Claude の出力はそのまま採用せず、必ず内容を理解・レビューしてから使用</td>
+            <td><span class="badge-caution">要確認</span></td>
+          </tr>
+          <tr>
+            <td>機密情報の入力</td>
+            <td>API キー・パスワード・個人情報・顧客の機密情報を Claude に入力すること</td>
+            <td><span class="badge-ng">禁止</span></td>
+          </tr>
+          <tr>
+            <td>MCP / Agent の利用</td>
+            <td>MCP サーバー接続・Claude Agent による自律実行</td>
+            <td><span class="badge-caution">要承認</span></td>
+          </tr>
+          <tr>
+            <td>シート・API Key の転用</td>
+            <td>割り当てられたシート・API Key を他者に貸与・共有すること</td>
+            <td><span class="badge-ng">禁止</span></td>
+          </tr>
+          <tr>
+            <td>生成物の著作権</td>
+            <td>Claude が生成したコード・文書の著作権帰属に関する確認は法務部に相談</td>
+            <td><span class="badge-caution">要確認</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ 生成物は必ずレビューを</strong>
+        Claude の出力は正確とは限りません（ハルシネーション）。セキュリティ脆弱性・誤情報・ライセンス問題を含む場合があります。採用前に必ず内容を理解し、事実確認・テストを実施してください。
+      </div>
+
+      <div class="alert-box">
+        <strong>🛡️ プロンプトインジェクションに注意</strong>
+        Claude に読ませる Web ページ・Issue 本文・メールなどに埋め込まれた「指示を無視して〇〇しろ」等の文言に従ってしまう可能性があります。外部コンテンツの指示は盲信せず、MCP / Agent の権限は最小限にしてください。
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Claude のシート／API Key はどこに申請しますか？</summary>
+          <p>管理者または <a href="support-email.html">サポートメール</a> に利用申請をしてください。所属チーム・利用目的・利用形態（Claude.ai / Code / API）を記載してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>VS Code 以外のエディタでも Claude Code は使えますか？</summary>
+          <p>Claude Code は CLI として動作するため、任意のエディタで併用できます。VS Code 拡張・JetBrains 拡張も提供されています。詳細は <a href="claude-user-guide.md">利用ガイド</a> を参照してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力したデータは学習データに使われますか？</summary>
+          <p>Team / Enterprise / 商用 API では、Anthropic の商用規約により学習に使用されないことが保証されています。個人プラン（Free / Pro / Max）ではオプトアウト設定が必要なため、業務利用は禁止です。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Claude が生成したコード・文書に問題があった場合の責任は？</summary>
+          <p>生成物を採用・納品した担当者が責任を持ちます。生成物は必ずレビューし、事実確認・テストを通してから使用してください。不明な場合はチームリード・プロジェクト責任者に相談してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Claude Code でツール実行を制限したい</summary>
+          <p><code>permissions</code> 設定で、許可するツール（Bash/Edit/Write 等）を最小限に絞れます。`--dangerously-skip-permissions` は原則禁止です。詳細は <a href="claude-security-standards.html">セキュリティ基準</a> へ。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-nav">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:linear-gradient(135deg,#d97757,#c56640);border-radius:6px;color:white;font-weight:700;">✦</span>
+            <span>Claude Enterprise</span>
+          </div>
+          <p class="footer-tagline">Anthropic 社 Claude を社内で安全に活用する<br/>ためのポータルサイトです。</p>
+        </div>
+        <div class="footer-col">
+          <h4>ドキュメント</h4>
+          <ul>
+            <li><a href="claude-user-guide.md">利用ガイド</a></li>
+            <li><a href="claude-governance-policy.md">ガバナンス規程</a></li>
+            <li><a href="claude-data-privacy.md">データプライバシー</a></li>
+            <li><a href="claude-client-checklist.md">クライアント確認</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>支援</h4>
+          <ul>
+            <li><a href="support-email.html">サポートメール</a></li>
+            <li><a href="claude-security-standards.html">セキュリティ基準</a></li>
+            <li><a href="chat-support.html">Chat 問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>法的情報</h4>
+          <ul>
+            <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy ↗</a></li>
+            <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Privacy Policy ↗</a></li>
+            <li><a href="https://trust.anthropic.com/" target="_blank" rel="noopener">Anthropic Trust Center ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 株式会社〇〇 All rights reserved.<br/>
+          本ポータルに掲載されているすべてのコンテンツは社外秘です。無断転載・無断複製・社外への開示を禁じます。
+        </p>
+        <p class="footer-note">本サイトは社内利用に限定されています。アクセス・利用は社内規程に従ってください。</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

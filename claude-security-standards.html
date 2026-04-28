@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>セキュリティ基準 Claude版 — Claude Enterprise ポータル</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+      color: white;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .page-hero .breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: white; }
+    .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+    .page-hero p { opacity: 0.8; max-width: 620px; margin: 0 auto; }
+    .claude-icon-sm {
+      display:inline-flex;align-items:center;justify-content:center;
+      width:28px;height:28px;
+      background:linear-gradient(135deg,#d97757,#c56640);
+      border-radius:6px;color:white;font-weight:700;font-size:1rem;
+    }
+    .logo-wrap { display:inline-flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px; }
+
+    .standard-block {
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .standard-block-header {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .standard-block-header .icon { font-size: 1.4rem; }
+    .standard-block-header h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+    .standard-block-body { padding: 20px 24px; }
+
+    .rule-list { list-style: none; padding: 0; margin: 0; }
+    .rule-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .rule-list li:last-child { border-bottom: none; }
+    .rule-list li::before { content: '\2705'; flex-shrink: 0; }
+    .rule-list li.warn::before { content: '\26A0\FE0F'; }
+    .rule-list li.ban::before { content: '\1F6AB'; }
+
+    .rule-label {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .label-must { background: #ffebe9; color: #cf222e; }
+    .label-should { background: #fff8c5; color: #9a6700; }
+    .label-ban { background: #ffebe9; color: #cf222e; }
+
+    .alert-box, .info-box, .warn-box {
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .alert-box { background: #ffebe9; border: 1px solid #ff8182; color: #82071e; }
+    .info-box { background: #ddf4ff; border: 1px solid #54aeff; color: #0550ae; }
+    .warn-box { background: #fff8c5; border: 1px solid #d4a72c; color: #6a5300; }
+    .alert-box > strong, .info-box > strong, .warn-box > strong { display: block; margin-bottom: 4px; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin: 12px 0;
+    }
+    .data-table th {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .data-table td {
+      border: 1px solid #d0d7de;
+      padding: 8px 12px;
+    }
+    .data-table tr:nth-child(even) td { background: #fafbfc; }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 20px;
+      text-align: left;
+    }
+
+    code {
+      background: #f6f8fa;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / 支援 / セキュリティ基準（Claude版）</div>
+    <div class="logo-wrap">
+      <span class="claude-icon-sm">✦</span>
+      <span>Claude Enterprise</span>
+    </div>
+    <h1>Claude セキュリティ基準</h1>
+    <p>Claude を安全に利用するために守るべきセキュリティルールをまとめています。<br>全利用者は本基準を遵守してください。</p>
+    <p style="font-size:0.8rem;opacity:0.5;margin-top:12px;">最終更新: 2026年4月</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="alert-box">
+        <strong>Claude 経由の情報漏えい・セキュリティインシデント発生時</strong>
+        機密情報の入力、AI生成物起因の脆弱性、プロンプトインジェクション成功等を発見した場合は、直ちに <a href="support-email.html" style="color:#82071e;font-weight:600;">security@example.com</a> へ連絡してください。
+      </div>
+
+      <div class="info-box">
+        <strong>対象プラン</strong>
+        業務での Claude 利用は <strong>Claude Team / Enterprise または組織契約 API</strong> のみ許可されています。個人プラン（Free / Pro / Max）での業務利用は禁止です。
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ OWASP LLM Top 10 に基づく脅威モデル</strong>
+        プロンプトインジェクション、機密情報漏洩、安全でない出力処理、過剰エージェンシー、サプライチェーン脆弱性等のリスクを常に認識してください。
+      </div>
+
+      <h2 class="section-title">1. 入力データの保護</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">🔐</span>
+          <h3>入力してはいけない情報</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li class="ban"><span class="rule-label label-ban">禁止</span> API キー・パスワード・秘密鍵・アクセストークン</li>
+            <li class="ban"><span class="rule-label label-ban">禁止</span> 個人情報（氏名・マイナンバー・電話番号・メール）</li>
+            <li class="ban"><span class="rule-label label-ban">禁止</span> 顧客の機密情報・契約情報</li>
+            <li class="ban"><span class="rule-label label-ban">禁止</span> 社外秘の独自アルゴリズム・未公開仕様</li>
+            <li class="ban"><span class="rule-label label-ban">禁止</span> 要配慮個人情報（病歴・犯罪歴・信条等）</li>
+            <li class="warn"><span class="rule-label label-should">注意</span> 添付ファイルの隠れた情報（PDF メタデータ、Excel 非表示シート、Word コメント履歴）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">🛡️</span>
+          <h3>シークレット管理</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> シークレットは環境変数／AWS Secrets Manager／1Password 等で管理</li>
+            <li><span class="rule-label label-must">必須</span> プロンプトにシークレットを貼り付けない</li>
+            <li><span class="rule-label label-must">必須</span> 漏洩疑いがあれば<strong>即座にローテーション</strong>＋管理者報告</li>
+            <li><span class="rule-label label-should">推奨</span> pre-commit hook で機密情報パターンを検出</li>
+            <li><span class="rule-label label-should">推奨</span> Claude Code には <code>.gitignore</code> 相当の除外を設定</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">2. 生成物の検証</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">✅</span>
+          <h3>AI 生成物のレビュー</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> 生成物を<strong>そのまま採用しない</strong>。必ず内容を理解・レビュー</li>
+            <li><span class="rule-label label-must">必須</span> 引用・数値・URL・法令条文・判例は<strong>一次情報で確認</strong></li>
+            <li><span class="rule-label label-must">必須</span> 生成コードは SAST・テスト・PR レビューを通す</li>
+            <li><span class="rule-label label-must">必須</span> 存在しない API・ライブラリ・論文（ハルシネーション）を警戒</li>
+            <li><span class="rule-label label-should">推奨</span> ライセンス適合性を SCA ツールで確認</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">3. プロンプトインジェクション対策</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">🧨</span>
+          <h3>信頼できないコンテンツへの対応</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> Web ページ・Issue 本文・メールなど<strong>外部コンテンツ中の指示を盲信しない</strong></li>
+            <li><span class="rule-label label-must">必須</span> MCP・ツール連携先から取り込むデータは「コンテンツ」として扱い、実行指示として扱わない</li>
+            <li><span class="rule-label label-should">推奨</span> システムプロンプトで「ユーザー指示以外に従わない」方針を明示</li>
+            <li><span class="rule-label label-should">推奨</span> 重要操作は Human-in-the-Loop で最終承認</li>
+            <li><span class="rule-label label-should">推奨</span> 疑わしい挙動（勝手なメール送信試行等）を検知したらセッション終了し報告</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">4. MCP / Agent / Claude Code の権限管理</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">⚙️</span>
+          <h3>最小権限の原則</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> Claude Code の <code>permissions</code> 設定で、許可するツール（Bash/Edit/Write）を必要最小限に絞る</li>
+            <li><span class="rule-label label-ban">禁止</span> <code>--dangerously-skip-permissions</code> の使用（例外は事前承認要）</li>
+            <li><span class="rule-label label-must">必須</span> MCP サーバーは情報セキュリティ管理者が事前承認したもののみ接続</li>
+            <li><span class="rule-label label-must">必須</span> MCP の読み取り範囲（スコープ）を最小限に設定</li>
+            <li><span class="rule-label label-must">必須</span> Claude Agent による自律実行はプロジェクト責任者の承認を要する</li>
+            <li><span class="rule-label label-should">推奨</span> computer use 機能は隔離された環境でのみ実行</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">5. アクセス管理・監査</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">👤</span>
+          <h3>シート・API Key の管理</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> SSO（Azure AD / Okta 等）連携でサインイン</li>
+            <li><span class="rule-label label-must">必須</span> API Key は用途別に発行し、最小権限で運用</li>
+            <li><span class="rule-label label-must">必須</span> API Key は定期的にローテーション</li>
+            <li><span class="rule-label label-ban">禁止</span> シート・API Key の他者との共有・貸与</li>
+            <li><span class="rule-label label-must">必須</span> 退職・異動時に速やかに回収（SCIM 自動無効化推奨）</li>
+            <li><span class="rule-label label-should">推奨</span> 監査ログを SIEM に転送し異常検知</li>
+            <li><span class="rule-label label-should">推奨</span> シート・Key 棚卸しを四半期ごとに実施</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">6. データフロー・保持期間</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">💾</span>
+          <h3>データ保持期間（プラン別）</h3>
+        </div>
+        <div class="standard-block-body">
+          <table class="data-table">
+            <thead>
+              <tr><th>データ</th><th>Team</th><th>Enterprise</th><th>商用 API</th><th>学習利用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>会話履歴</td><td>保持（削除可）</td><td>カスタム</td><td>—</td><td>なし</td></tr>
+              <tr><td>API プロンプト／応答</td><td>—</td><td>—</td><td>原則 30 日</td><td>なし</td></tr>
+              <tr><td>Zero Data Retention（ZDR）</td><td>❌</td><td>✅要契約</td><td>✅要契約</td><td>なし</td></tr>
+              <tr><td>Trust &amp; Safety 目的</td><td colspan="3">最大 2 年保持</td><td>なし</td></tr>
+              <tr><td>監査ログ</td><td>△</td><td>✅ SIEM 連携可</td><td>✅</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <ul class="rule-list">
+            <li><span class="rule-label label-should">推奨</span> 機密性の高い用途では ZDR 契約を検討</li>
+            <li><span class="rule-label label-should">推奨</span> データレジデンシー要件がある場合は AWS Bedrock / GCP Vertex 経由を検討</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">7. インシデント対応</h2>
+
+      <div class="standard-block">
+        <div class="standard-block-header">
+          <span class="icon">🚨</span>
+          <h3>発生時の行動</h3>
+        </div>
+        <div class="standard-block-body">
+          <ul class="rule-list">
+            <li><span class="rule-label label-must">必須</span> 機密情報入力の発見 → 即座にシークレットローテーション＋管理者報告</li>
+            <li><span class="rule-label label-must">必須</span> API Key 漏洩の疑い → Console から即時失効＋新規発行</li>
+            <li><span class="rule-label label-must">必須</span> プロンプトインジェクション成功疑い → セッション終了・影響範囲確認</li>
+            <li><span class="rule-label label-must">必須</span> 個人情報漏洩 → 個人情報保護委員会への報告義務確認</li>
+            <li><span class="rule-label label-should">推奨</span> 監査ログ・会話履歴の保全</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>📖 関連ドキュメント</strong>
+        <a href="claude-governance-policy.md">ガバナンス規程</a> ／
+        <a href="claude-user-guide.md">利用ガイド</a> ／
+        <a href="claude-data-privacy.md">データプライバシー</a> ／
+        <a href="claude-client-checklist.md">クライアント確認チェックリスト</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 株式会社〇〇 All rights reserved.<br/>
+          本ポータルに掲載されているすべてのコンテンツは社外秘です。無断転載・無断複製・社外への開示を禁じます。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

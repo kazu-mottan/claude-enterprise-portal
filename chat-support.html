@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat 問い合わせ — Claude Enterprise ポータル</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+      color: white;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .page-hero .breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: white; }
+    .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+    .page-hero p { opacity: 0.8; max-width: 560px; margin: 0 auto; }
+    .claude-icon-sm {
+      display:inline-flex;align-items:center;justify-content:center;
+      width:28px;height:28px;
+      background:linear-gradient(135deg,#d97757,#c56640);
+      border-radius:6px;color:white;font-weight:700;font-size:1rem;
+    }
+    .logo-wrap { display:inline-flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px; }
+
+    .chat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .chat-card {
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-card .icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .chat-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .chat-card p { font-size: 0.9rem; color: #57606a; flex: 1; margin-bottom: 20px; }
+    .chat-card .btn-chat {
+      display: inline-block;
+      background: #c56640;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .chat-card .btn-chat:hover { background: #b55530; text-decoration: none; }
+    .chat-card .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #57606a;
+      margin-bottom: 14px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #2da44e;
+      flex-shrink: 0;
+    }
+    .status-dot.offline { background: #cf222e; }
+
+    .tips-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+    .tips-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    .tips-list li .tip-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+    .info-box {
+      background: #fef3e8;
+      border: 1px solid #c56640;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #7d3c1e;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / 支援 / Chat 問い合わせ</div>
+    <div class="logo-wrap">
+      <span class="claude-icon-sm">✦</span>
+      <span>Claude Enterprise</span>
+    </div>
+    <h1>💬 Chat 問い合わせ</h1>
+    <p>Claude の利用に関する質問は Slack / Teams のサポートチャンネルでもお気軽に。<br>リアルタイムに担当者・コミュニティとやり取りできます。</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <h2>問い合わせ先チャンネル</h2>
+
+      <div class="chat-cards">
+        <div class="chat-card">
+          <div class="icon">💼</div>
+          <h3>Slack: #claude-support</h3>
+          <div class="status"><span class="status-dot"></span>平日 9:00–18:00 担当者対応</div>
+          <p>技術的な質問・セットアップ相談・エラーの共有など。夜間・休日はコミュニティベースで回答される場合があります。</p>
+          <a href="#" class="btn-chat">Slack を開く</a>
+        </div>
+
+        <div class="chat-card">
+          <div class="icon">🛡️</div>
+          <h3>Slack: #claude-security</h3>
+          <div class="status"><span class="status-dot"></span>セキュリティ関連の専用</div>
+          <p>機密情報誤入力疑い・API Key 漏洩・プロンプトインジェクション等の相談。チャンネル自体が社外秘のためアクセス権は情シス管理。</p>
+          <a href="#" class="btn-chat">Slack を開く</a>
+        </div>
+
+        <div class="chat-card">
+          <div class="icon">🤝</div>
+          <h3>Teams: Claude Enterprise Users</h3>
+          <div class="status"><span class="status-dot"></span>全社員参加可能</div>
+          <p>Claude の活用事例・Tips・プロンプトテンプレートの共有。他部署の使い方も参考になります。</p>
+          <a href="#" class="btn-chat">Teams を開く</a>
+        </div>
+
+        <div class="chat-card">
+          <div class="icon">📣</div>
+          <h3>Slack: #claude-announce</h3>
+          <div class="status"><span class="status-dot"></span>読み取り専用</div>
+          <p>新機能リリース・ポリシー変更・メンテナンス情報のアナウンス。Claude を使う方は必ず参加してください。</p>
+          <a href="#" class="btn-chat">Slack を開く</a>
+        </div>
+      </div>
+
+      <h2>質問するときのコツ</h2>
+
+      <ul class="tips-list">
+        <li>
+          <span class="tip-icon">🎯</span>
+          <span><strong>再現手順を書く。</strong> 「〇〇を実行したら××のエラーが出ました」のように、具体的な操作と結果を記載すると原因特定が速くなります。</span>
+        </li>
+        <li>
+          <span class="tip-icon">🔒</span>
+          <span><strong>機密情報は貼らない。</strong> API Key・パスワード・顧客データ・個人情報をチャンネルに貼らないでください。エラーメッセージから除去してから共有を。</span>
+        </li>
+        <li>
+          <span class="tip-icon">📎</span>
+          <span><strong>ログ・スクリーンショットを添付。</strong> Claude Code のターミナルログ、Claude.ai のエラーメッセージ等があると解決が速くなります。</span>
+        </li>
+        <li>
+          <span class="tip-icon">🔍</span>
+          <span><strong>検索してから質問。</strong> チャンネル内を検索して同じ質問・回答がないか確認を。あれば既存スレッドへ追記を。</span>
+        </li>
+        <li>
+          <span class="tip-icon">🙋</span>
+          <span><strong>解決したら返信を。</strong> 自己解決した場合も「〇〇で解決しました」と返信すると他の利用者にも役立ちます。</span>
+        </li>
+      </ul>
+
+      <div class="info-box">
+        <strong>📧 緊急・公式な対応が必要な場合</strong>
+        Chat では気軽に相談できますが、正式な申請・インシデント報告は <a href="support-email.html">サポートメール</a> をご利用ください。SLA に沿った対応が受けられます。
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 株式会社〇〇 All rights reserved.<br/>
+          本ポータルに掲載されているすべてのコンテンツは社外秘です。無断転載・無断複製・社外への開示を禁じます。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

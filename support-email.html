@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サポートメール — Claude Enterprise ポータル</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+      color: white;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .page-hero .breadcrumb { font-size: 0.85rem; opacity: 0.6; margin-bottom: 16px; }
+    .page-hero .breadcrumb a { color: white; }
+    .page-hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+    .page-hero p { opacity: 0.8; max-width: 560px; margin: 0 auto; }
+    .claude-icon-sm {
+      display:inline-flex;align-items:center;justify-content:center;
+      width:28px;height:28px;
+      background:linear-gradient(135deg,#d97757,#c56640);
+      border-radius:6px;color:white;font-weight:700;font-size:1rem;
+    }
+    .logo-wrap { display:inline-flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+    .contact-card {
+      background: white;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+    .contact-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .contact-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .contact-card p { font-size: 0.9rem; color: #57606a; margin-bottom: 16px; }
+    .contact-card .email-address {
+      display: inline-block;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #c56640;
+      word-break: break-all;
+    }
+
+    .info-box {
+      background: #fef3e8;
+      border: 1px solid #c56640;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #7d3c1e;
+      margin-top: 32px;
+    }
+    .info-box strong { display: block; margin-bottom: 4px; }
+
+    .response-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+    .response-table th, .response-table td {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #d0d7de;
+    }
+    .response-table th { background: #f6f8fa; font-weight: 600; }
+    .response-table tr:nth-child(even) td { background: #f6f8fa; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-high { background: #ffebe9; color: #cf222e; }
+    .badge-mid  { background: #fff8c5; color: #9a6700; }
+    .badge-low  { background: #dafbe1; color: #116329; }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="breadcrumb"><a href="index.html">ホーム</a> / 支援 / サポートメール</div>
+    <div class="logo-wrap">
+      <span class="claude-icon-sm">✦</span>
+      <span>Claude Enterprise</span>
+    </div>
+    <h1>📧 サポートメール</h1>
+    <p>Claude の利用に関する技術的な問題・シート申請・インシデント報告をメールで受け付けています。</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <h2>お問い合わせ先</h2>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon">🛠️</div>
+          <h3>技術サポート</h3>
+          <p>ログインできない、Claude Code が動かない、応答が返らない、など利用上のトラブル。</p>
+          <span class="email-address">claude-support@example.com</span>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">🪪</div>
+          <h3>シート／API Key 申請</h3>
+          <p>新規シート付与、追加 API Key 発行、ワークスペース・プロジェクト設定の依頼。</p>
+          <span class="email-address">claude-admin@example.com</span>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">🛡️</div>
+          <h3>セキュリティ・インシデント</h3>
+          <p>機密情報の誤入力、API Key 漏洩疑い、プロンプトインジェクション成功疑い、その他インシデント。</p>
+          <span class="email-address">security@example.com</span>
+        </div>
+
+        <div class="contact-card">
+          <div class="icon">📜</div>
+          <h3>ポリシー・契約に関する相談</h3>
+          <p>ガバナンス規程の解釈、クライアント案件での利用可否、例外承認の申請。</p>
+          <span class="email-address">ai-coe@example.com</span>
+        </div>
+      </div>
+
+      <h2 style="margin-top:48px;">対応時間の目安</h2>
+
+      <table class="response-table">
+        <thead>
+          <tr><th>優先度</th><th>対象</th><th>初回応答</th><th>解決目標</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-high">緊急</span></td>
+            <td>機密情報漏洩・API Key 漏洩・本番障害</td>
+            <td>1 時間以内</td>
+            <td>即日</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-mid">高</span></td>
+            <td>ライセンス停止・SSO ログイン不可・脆弱性検出</td>
+            <td>4 時間以内</td>
+            <td>翌営業日</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-low">中</span></td>
+            <td>シート申請・設定変更依頼・機能相談</td>
+            <td>1 営業日以内</td>
+            <td>3 営業日</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-low">低</span></td>
+            <td>一般的な質問・ドキュメント相談</td>
+            <td>2 営業日以内</td>
+            <td>5 営業日</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>📬 メール送信時のテンプレート</strong>
+        件名の先頭に <code>[Claude][緊急/高/中/低]</code> を付けてください。本文には「氏名・所属・Anthropic Console アカウント・発生状況・再現手順」を記載すると対応が迅速になります。
+      </div>
+
+      <div class="info-box" style="background:#ffebe9;border-color:#ff8182;color:#82071e;">
+        <strong>⚠️ 機密情報を本文に含めないでください</strong>
+        API Key やパスワード等をメール本文に書かないでください。漏洩疑いの場合は「該当サービス名・発生時刻・影響範囲」のみ記載し、詳細は別途安全な経路で共有します。
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 株式会社〇〇 All rights reserved.<br/>
+          本ポータルに掲載されているすべてのコンテンツは社外秘です。無断転載・無断複製・社外への開示を禁じます。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

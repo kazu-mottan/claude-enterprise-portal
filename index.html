@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Enterprise ポータル</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #4a2a7a 100%); }
+    .claude-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #d97757, #c56640);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      font-weight: 700;
+    }
+    .logo-wrap { display: inline-flex; align-items: center; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo">
+        <div class="claude-icon">✦</div>
+        <span>Claude Enterprise</span>
+      </div>
+      <h1>AI アシスタントの力を、<br/>安全に業務へ</h1>
+      <p class="hero-sub">Claude Enterprise ポータルは、Anthropic 社の Claude を社内で安全・効果的に活用するためのガイド・ルール・ツールを集約したサイトです。</p>
+      <a href="#getting-started" class="btn-primary">はじめる</a>
+    </div>
+  </header>
+
+  <!-- Claude とは -->
+  <section class="section about">
+    <div class="container">
+      <h2>Claude とは？</h2>
+      <p>
+        Claude は Anthropic 社が提供する AI アシスタントです。<strong>Constitutional AI</strong> に基づく安全性設計、高度な推論・コーディング能力、長文コンテキスト対応が特徴で、
+        チャット・API・IDE 拡張（Claude Code）・デスクトップアプリなど多様な形態で業務に活用できます。
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>Claude.ai（Web / Desktop）</h3>
+          <p>ブラウザまたはデスクトップアプリから対話。資料要約・文書作成・ブレストなど日常業務を幅広く支援。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⌨️</div>
+          <h3>Claude Code</h3>
+          <p>ターミナル・IDE で動作するコーディング AI エージェント。計画・実装・レビューを一貫して支援。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔌</div>
+          <h3>Claude API / SDK</h3>
+          <p>自社アプリケーションに Claude を組み込み。Tool Use・プロンプトキャッシング・Batch API など豊富な機能。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧩</div>
+          <h3>MCP / 外部連携</h3>
+          <p>Model Context Protocol で社内ツール・データソースと連携。承認されたコネクタのみ利用可能。</p>
+        </div>
+        <a href="claude.html" class="card" style="text-decoration:none;color:inherit;">
+          <div class="card-icon">✦</div>
+          <h3>Claude について詳しく</h3>
+          <p>プラン比較・データプライバシー・使い方・セットアップガイドはこちら。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主な機能 -->
+  <section class="section features alt-bg">
+    <div class="container">
+      <h2>業務での活用シーン</h2>
+      <div class="feature-list">
+
+        <div class="feature-item">
+          <div class="feature-icon">📝</div>
+          <div class="feature-body">
+            <h3>文書作成・要約</h3>
+            <p>議事録の要約、仕様書・提案書のドラフト作成、長文 PDF の論点抽出。Projects 機能で関連資料をまとめて参照できます。</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">💻</div>
+          <div class="feature-body">
+            <h3>コーディング支援</h3>
+            <p>Claude Code でリポジトリを読み込ませ、計画立案から実装・テスト作成・レビューまで支援。Pull Request レビューの相談相手としても活用。</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🔍</div>
+          <div class="feature-body">
+            <h3>調査・分析</h3>
+            <p>技術調査、競合分析、データ解釈をサポート。Extended Thinking で複雑な推論も可能。事実確認は必ず一次情報で。</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <div class="feature-body">
+            <h3>Agent / 自動化</h3>
+            <p>Claude Agent SDK で自社用エージェントを構築。MCP 経由で社内ツールと連携し、定型作業を自動化（管理者承認制）。</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-body">
+            <h3>エンタープライズセキュリティ</h3>
+            <p>SSO / SCIM、監査ログ、データ保持期間カスタマイズ、ZDR 契約、AWS Bedrock / GCP Vertex 経由のリージョン選択に対応。</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div class="feature-body">
+            <h3>データ分析・レポート</h3>
+            <p>Excel・CSV・PDF をアップロードして質問。数値集計やレポートのドラフト生成に活用。機密データの入力は禁止です。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- はじめかた -->
+  <section class="section getting-started" id="getting-started">
+    <div class="container">
+      <h2>はじめかた</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>利用ガイドを読む</h3>
+            <p>まず <a href="claude-user-guide.md">Claude 利用ガイド</a> と <a href="claude-governance-policy.md">ガバナンス規程</a> を読み、ルール・禁止事項を理解してください。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Responsible Use 同意書を提出</h3>
+            <p><a href="claude-responsible-use.html">Responsible Use 同意書</a> に記入・提出してください。管理者の確認後、シート（または API Key）が付与されます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Claude にサインイン</h3>
+            <p>社内 SSO アカウントで Claude.ai にログインしてください。Claude Code を使う場合は `npm install -g @anthropic-ai/claude-code` で CLI をセットアップ。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>最初のタスクを試す</h3>
+            <p>簡単なタスク（議事録要約、サンプルコードの説明）で動作確認。機密情報は入力しないでください。詳細は <a href="claude-user-guide.md">利用ガイド</a> を参照。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- よくある質問 -->
+  <section class="section faq alt-bg">
+    <div class="container">
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>個人で契約している Claude Pro を業務で使ってもいいですか？</summary>
+          <p>いいえ、禁止です。業務利用は会社契約の <strong>Claude Team / Enterprise または組織契約 API</strong> のみ許可されています。個人プランは組織管理・監査ログ・データ保証が不十分なため業務に使えません。</p>
+        </details>
+        <details class="faq-item">
+          <summary>入力した内容は Anthropic の学習に使われますか？</summary>
+          <p>Team / Enterprise / 商用 API では、商用規約により学習に使用されないことが保証されています。詳細は <a href="claude-data-privacy.md">データプライバシーポリシー</a> を参照してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>機密情報を入力してしまった場合は？</summary>
+          <p>該当のシークレット・トークンは即座にローテーションし、 <a href="support-email.html">セキュリティ担当</a> に報告してください。早期報告で影響を最小化できます。</p>
+        </details>
+        <details class="faq-item">
+          <summary>クライアント案件で Claude を使えますか？</summary>
+          <p>事前にクライアントの承認が必要です。<a href="claude-client-checklist.md">クライアント確認チェックリスト</a> に沿って合意を取り、議事録等に記録してください。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Claude Code で prompt injection が心配です。</summary>
+          <p>`permissions` 設定でツール実行を最小権限に絞り、外部から取り込むコンテンツ（Issue 本文・Web ページ等）の指示は盲信しないでください。詳細は <a href="claude-security-standards.html">セキュリティ基準</a> を参照。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 支援 -->
+  <section class="section support">
+    <div class="container">
+      <h2>支援</h2>
+      <p style="text-align:center;color:#57606a;margin-bottom:36px;">困ったときはこちらからサポートを受けられます。</p>
+      <div class="cards">
+        <a href="support-email.html" class="card" style="text-decoration:none;color:inherit;">
+          <div class="card-icon">📧</div>
+          <h3>サポートメール</h3>
+          <p>技術的な問題・シート申請・セキュリティインシデントをメールで報告。対応時間の目安も掲載。</p>
+        </a>
+        <a href="claude-security-standards.html" class="card" style="text-decoration:none;color:inherit;">
+          <div class="card-icon">🛡️</div>
+          <h3>セキュリティ基準</h3>
+          <p>Claude を安全に使うためのルール。入力保護・プロンプトインジェクション対策・MCP/Agent・監査。</p>
+        </a>
+        <a href="chat-support.html" class="card" style="text-decoration:none;color:inherit;">
+          <div class="card-icon">💬</div>
+          <h3>Chat 問い合わせ</h3>
+          <p>Slack・Teams でリアルタイムに質問。サポートチャンネルへの案内とコツを掲載。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-nav">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <div class="claude-icon" style="width:24px;height:24px;font-size:0.9rem;">✦</div>
+            <span>Claude Enterprise</span>
+          </div>
+          <p class="footer-tagline">Anthropic 社 Claude を社内で安全に活用する<br/>ためのポータルサイトです。</p>
+        </div>
+        <div class="footer-col">
+          <h4>ドキュメント</h4>
+          <ul>
+            <li><a href="claude.html">Claude 概要</a></li>
+            <li><a href="claude-user-guide.md">利用ガイド</a></li>
+            <li><a href="claude-governance-policy.md">ガバナンス規程</a></li>
+            <li><a href="claude-data-privacy.md">データプライバシー</a></li>
+            <li><a href="claude-client-checklist.md">クライアント確認</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>支援</h4>
+          <ul>
+            <li><a href="support-email.html">サポートメール</a></li>
+            <li><a href="claude-security-standards.html">セキュリティ基準</a></li>
+            <li><a href="chat-support.html">Chat 問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>法的情報</h4>
+          <ul>
+            <li><a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy ↗</a></li>
+            <li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Privacy Policy ↗</a></li>
+            <li><a href="https://trust.anthropic.com/" target="_blank" rel="noopener">Anthropic Trust Center ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 株式会社〇〇 All rights reserved.<br/>
+          本ポータルに掲載されているすべてのコンテンツは社外秘です。無断転載・無断複製・社外への開示を禁じます。
+        </p>
+        <p class="footer-note">本サイトは社内利用に限定されています。アクセス・利用は社内規程に従ってください。</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
